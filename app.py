@@ -3,21 +3,74 @@ import pandas as pd
 import joblib
 import glob
 
+# -------------------------
+# PAGE CONFIG
+# -------------------------
+st.set_page_config(
+    page_title="Smart Nutrition Analyzer",
+    page_icon="🍔",
+    layout="centered"
+)
+
+# -------------------------
+# CUSTOM CSS
+# -------------------------
+st.markdown("""
+<style>
+.main {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+}
+.stButton>button {
+    background: linear-gradient(90deg,#ff4b2b,#ff416c);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    width:100%;
+}
+.stButton>button:hover {
+    transform:scale(1.03);
+    transition:0.3s;
+}
+.metric-box {
+    padding:15px;
+    border-radius:12px;
+    background:#1e293b;
+    margin:10px 0;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# -------------------------
+# LOAD MODEL + DATASET
+# -------------------------
 model = joblib.load("models/calorie_model.pkl")
 
 files = glob.glob("FINAL FOOD DATASET/*.csv")
 df = pd.concat([pd.read_csv(file) for file in files], ignore_index=True)
 
-st.set_page_config(page_title="Smart Nutrition Analyzer", layout="centered")
+# -------------------------
+# TITLE
+# -------------------------
+st.markdown("<h1 style='text-align:center;'>🍔 Smart Nutrition Analyzer</h1>", unsafe_allow_html=True)
+st.markdown("<p style='text-align:center;color:gray;'>AI Powered Food Calorie Prediction & Health Insights</p>", unsafe_allow_html=True)
 
-st.title("🍔 Smart Nutrition Analyzer")
-st.write("Predict calories and receive health insights.")
+st.divider()
 
-food_name = st.selectbox("Select Food", df["Food Items"].unique())
+# -------------------------
+# INPUTS
+# -------------------------
+food_name = st.selectbox("🍽 Select Food Item", df["Food Items"].unique())
 
-quantity = st.number_input("Enter Quantity (grams)", min_value=1, value=100)
+quantity = st.slider("⚖ Select Quantity (grams)", 50, 500, 100)
 
-if st.button("Analyze Food"):
+# -------------------------
+# BUTTON
+# -------------------------
+if st.button("🚀 Analyze Food"):
 
     row = df[df["Food Items"] == food_name].iloc[0]
 
@@ -48,7 +101,7 @@ if st.button("Analyze Food"):
 
     st.success(f"🔥 Predicted Calories: {prediction:.2f} kcal")
 
-    # Health Classification
+    # Health Status
     if prediction < 100:
         st.info("🥗 Low Calorie Food")
     elif prediction < 300:
@@ -64,8 +117,23 @@ if st.button("Analyze Food"):
     else:
         st.success("✅ Balanced Nutritional Profile")
 
-    # Breakdown
-    st.subheader("Nutrition Breakdown")
-    st.write(f"Protein: {protein:.2f} g")
-    st.write(f"Carbs: {carbs:.2f} g")
-    st.write(f"Fat: {fat:.2f} g")
+    st.divider()
+
+    # Metrics
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Protein", f"{protein:.2f} g")
+    col2.metric("Carbs", f"{carbs:.2f} g")
+    col3.metric("Fat", f"{fat:.2f} g")
+
+    # Progress bars
+    st.subheader("📊 Nutritional Breakdown")
+
+    st.write("Protein")
+    st.progress(min(int(protein*2),100))
+
+    st.write("Carbs")
+    st.progress(min(int(carbs),100))
+
+    st.write("Fat")
+    st.progress(min(int(fat*2),100))

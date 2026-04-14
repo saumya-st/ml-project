@@ -31,7 +31,7 @@ min-height:100vh;
 .sidebar{
 background:white;
 padding:20px;
-border-right:1px solid #ddd;
+border-right:1px solid #DDD9D0;
 }
 
 .logo{
@@ -42,7 +42,7 @@ color:#2D6A4F;
 }
 
 .stats{
-background:#E8F4EE;
+background:#DDEDE5;
 padding:20px;
 border-radius:15px;
 margin-bottom:20px;
@@ -95,10 +95,11 @@ margin-bottom:10px;
 }
 
 .subtitle{
-color:gray;
+color:#6B7280;
 margin-bottom:20px;
 }
 
+/* TABS */
 .tabs{
 display:flex;
 gap:10px;
@@ -109,8 +110,15 @@ margin-bottom:20px;
 padding:10px 20px;
 border:none;
 border-radius:20px;
-background:#eee;
+background:#E8E4DC;
+color:#555;
+font-weight:500;
 cursor:pointer;
+transition:.3s;
+}
+
+.tab:hover{
+background:#d8d3ca;
 }
 
 .tab.active{
@@ -118,6 +126,7 @@ background:#2D6A4F;
 color:white;
 }
 
+/* CARD */
 .input-card{
 background:white;
 padding:20px;
@@ -129,7 +138,7 @@ input{
 width:100%;
 padding:14px;
 margin-bottom:15px;
-border:1px solid #ddd;
+border:1px solid #DDD9D0;
 border-radius:10px;
 font-size:15px;
 }
@@ -151,7 +160,7 @@ width:100%;
 .result-box{
 margin-top:20px;
 padding:20px;
-background:#E8F4EE;
+background:#DDEDE5;
 border-radius:15px;
 display:none;
 }
@@ -172,7 +181,8 @@ background:white;
 padding:15px;
 border-radius:10px;
 cursor:pointer;
-border:1px solid #ddd;
+border:1px solid #DDD9D0;
+transition:.3s;
 }
 
 .quick-card:hover{
@@ -209,7 +219,6 @@ border-color:#2D6A4F;
 <p>Carbs</p>
 </div>
 </div>
-
 </div>
 
 <div class="diary" id="diary"></div>
@@ -222,10 +231,10 @@ border-color:#2D6A4F;
 <p class="subtitle">Type any food — our model predicts calories instantly</p>
 
 <div class="tabs">
-<button class="tab active" onclick="setMeal('Breakfast')">Breakfast</button>
-<button class="tab" onclick="setMeal('Lunch')">Lunch</button>
-<button class="tab" onclick="setMeal('Dinner')">Dinner</button>
-<button class="tab" onclick="setMeal('Snacks')">Snacks</button>
+<button class="tab active" onclick="setMeal('Breakfast',this)">Breakfast</button>
+<button class="tab" onclick="setMeal('Lunch',this)">Lunch</button>
+<button class="tab" onclick="setMeal('Dinner',this)">Dinner</button>
+<button class="tab" onclick="setMeal('Snacks',this)">Snacks</button>
 </div>
 
 <div class="input-card">
@@ -293,12 +302,13 @@ function quickPick(i){
 document.getElementById("food-input").value=QUICK[i].name;
 }
 
-function setMeal(meal){
+function setMeal(meal,btn){
+
 activeMeal=meal;
 
 document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
 
-event.target.classList.add("active");
+btn.classList.add("active");
 }
 
 function doPredict(){
